@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>elso</title>
+
+</head>
+<body>
+    <div id="szoveg"></div>
+    <button onclick="valtoztat()">Katt ide</button>
+    <label>Név</label>
+    <input type="text" id="nev">
+    <button onclick="nevmegad()">Ok</button>
+
+    <h2 id="n"></h2>
+
+    <script>
+        function valtoztat(){
+            document.getElementById("szoveg").innerHTML="Ez az elso js szoveg"
+            document.body.style.color="white"
+            document.body.style.backgroundColor="purple"
+        } 
+
+        function nevmegad(){
+            let nev= document.getElementById("nev").value
+            document.getElementById("id").innerHTML="Szia! "+ nev
+        }
+
+
+
+
+    </script>
+       
+       
+
+    <script src="script.js"></script>
+</body>
+</html>

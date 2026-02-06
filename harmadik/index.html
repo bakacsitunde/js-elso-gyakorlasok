@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- elso feladat -->
+    <!-- <label for="">Név:</label>
+    <input type="text" id="nev">
+    <button onclick="udvozol()">Ok</button>
+<br><br>
+    <!-- <label for="">Add meg a születési éved:</label>
+    <input type="number" id="szulev">
+    <button onclick="kiszamol()">Ok</button>
+    <div id="kiir"></div> -->
+
+    <!-- 7feladat -->
+    <!-- <label for="">Fej vagy írás: </label>
+    <input type="text" id="jatek">
+    <button onclick="jatek()">Ok</button>
+    <div id="kiir"></div> -->
+
+    <!-- 8feladat -->
+    <!-- <label for="">Adj meg egy évszámot: </label>
+    <input type="number" id="szokoev">
+    <button onclick="szokoev()">Ok</button>
+    <div id="kiir"></div> -->
+
+    <!-- 9feladat -->
+    <label for="">Add meg a hónap számát:</label>
+    <input type="number" id="honap">
+    <button onclick="honapmegad()">OK</button>
+    <div id="kiir"></div>
+
+    <script>
+        // 1
+        // let a = prompt("Kérek egy számot:", 0);
+        // console.log("A megadott szám: ", a)
+
+        // let szam =Math.random()*20
+        // console.log(Math.round (szam))
+
+        //2
+        // let nev = prompt("Add meg a nevedet: ")
+        // prompt("Szia", nev)
+
+        // function udvozol(){
+        //     let nev = document.getElementById("nev").value
+        //     document.getElementById("kiir").innerHTML="Szia: " + nev
+        // }
+
+            //3
+        // function terulet(){
+        //     let szam1 = parseFloat(document.getElementById("szam1").value)
+        //     let szam2 = parseFloat(document.getElementById("szam2").value)
+        //     let terulet = szam1 * szam2
+        //     document.getElementById("kiir").innerHTML="A téglalap területe: " + terulet
+        // }
+
+        // function kerulet(){
+        //     let szam1 = parseFloat(document.getElementById("szam1").value)
+        //     let szam2 = parseFloat(document.getElementById("szam2").value)
+        //     let kerulet = 2 * (szam1 + szam2)
+        //     document.getElementById("kiir").innerHTML="A téglalap kerülete: " + kerulet
+        // }
+
+        //4 feladat
+        // function dobas(){
+        //     let dob=Math.random()*6
+        //     if (dob > 0){
+        //         document.getElementById("dob").innerHTML="Dobás eredménye: " + Math.round(dob)
+        //     }
+        // }
+
+        //5 feladat
+        // function megvizsgal(){
+        //     let szam = document.getElementById("szam").value
+
+        //     if (szam >= -30 && szam<=40){
+        //         console.log("A kettő szám között van:", szam);
+        //     }
+        //     else if (szam <= -30){
+        //         console.log("Kisebb mint -30:", szam)
+        //     }
+        //     else{
+        //         console.log("Nagyobb mint 40: ", szam)
+        //     }
+        // }
+
+        //6 feladat
+        // function kiszamol(){
+        //     let szulev=document.getElementById("szulev").value
+        //     let kor = 2026-szulev
+
+        //     if (kor >= 0 && kor <= 6){
+        //         document.getElementById("kiir").innerHTML="Gyerek vagy: " + kor
+        //     }
+
+        //     else if (kor >= 7 && kor <= 18){
+        //         document.getElementById("kiir").innerHTML="Diák vagy: " + kor
+        //     }
+        //     else if (kor >= 19 && kor <= 60){
+        //         document.getElementById("kiir").innerHTML="Dolgozó vagy: " + kor
+        //     }
+        //     else if (kor > 60){
+        //         document.getElementById("kiir").innerHTML="Nyugdíjas vagy: " + kor
+        //     }
+        // }
+
+        //7feladat
+        // function jatek(){
+        //     let valaszt = document.getElementById("jatek").value.toLowerCase();
+        //     let jatekos = (valaszt === "fej") ? 0 : 1;
+        //     let gep = Math.round(Math.random()); // 0 vagy 1
+
+        //     if (jatekos === gep) {
+        //         document.getElementById("kiir").innerHTML = "Döntetlen.";
+        //     } else if (jatekos === 0 && gep === 1) {
+        //         document.getElementById("kiir").innerHTML = "Nyertél (fej).";
+        //     } else {
+        //         document.getElementById("kiir").innerHTML = "Vesztettél (írás).";
+        //     }
+        // }
+
+        // 8feladat
+        // function szokoev(){
+        //     let ev = parseInt(document.getElementById("szokoev").value);
+
+        //     if ((ev % 4 === 0 && ev % 100 !== 0) || (ev % 400 === 0)) {
+        //         document.getElementById("kiir").innerHTML = ev + " Szökőév.";
+        //     } else {
+        //         document.getElementById("kiir").innerHTML = ev + " Nem szökőév.";
+        //     }
+        // }
+
+        // 9feladat
+
+        function honapmegad(){
+            let honap_szam=Number(document.getElementById("honap").value)
+
+            switch(honap_szam){
+                case 1:
+                    document.getElementById("kiir").innerHTML="Január"
+
+                 case 2:
+                    document.getElementById("kiir").innerHTML="Február"
+
+                 case 3:
+                    document.getElementById("kiir").innerHTML="Március"
+                
+                 case 4:
+                    document.getElementById("kiir").innerHTML="Április"
+
+                 case 5:
+                    document.getElementById("kiir").innerHTML="Május"
+                
+                 case 6:
+                    document.getElementById("kiir").innerHTML="Junius"
+
+                 case 7:
+                    document.getElementById("kiir").innerHTML="Julius"
+    
+                 case 8:
+                    document.getElementById("kiir").innerHTML="Augusztus"
+            
+                 case 9:
+                    document.getElementById("kiir").innerHTML="Szeptember"
+
+                 case 10:
+                    document.getElementById("kiir").innerHTML="Oktober"
+            
+                 case 11:
+                    document.getElementById("kiir").innerHTML="November"
+
+                case 12:
+                    document.getElementById("kiir").innerHTML="December"
+            }
+            }
+    </script>
+
+</body>
+</html>

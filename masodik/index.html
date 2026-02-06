@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youtubers</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <button id="dark_light" onclick="valtoztat()"><img src="night-mode.png" alt="" width="50px"></button>
+
+    <h1>Videósok</h1>
+    <div id="ora"></div>
+    
+    <select name="" id="videosok">
+        <option value="">--Válassz egyet!--</option>
+        <option id="TheVR" value="TheVR">TheVR</option>
+        <option value="Nessaj">Nessaj</option>
+        <option value="Justvidman">Justvidman</option>
+    </select>
+    <button onclick="valaszt()">Ok</button>
+
+    <h2>Választott videós:</h2>
+    <div id="kep"></div>
+    <form action="" id="videosform">
+        <input type="text" id="nev">
+        <label for="">Születési dátum: </label>
+        <input type="date" id="szdate">
+        <label for="">Dátum: </label>
+        <select name="" id="idopontok">
+            <option value="">--Válassz egy időpontot!--</option>
+            <option value="2026-08-15">2026-08-15</option>
+            <option value="2026-08-16">2026-08-16</option>
+            <option value="2026-08-17">2026-08-17</option>
+        </select>
+        <button type="button" onclick="bekuld()">Beküld</button>
+    </form>
+
+    <div id="szoveg" class="szoveg"></div>
+
+    <script>
+        let black = false;
+        function valtoztat(){
+            if (black){
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+            } else {
+                document.body.style.backgroundColor = "black";
+                document.body.style.color = "white";
+            }
+            black = !black;
+        }
+
+        function digitalisora(){
+            let most= new Date ()
+
+            let ora = most.getHours()
+            let perc = most.getMinutes()
+            let mp = most.getSeconds()
+
+
+            if(perc < 10) perc="0" + perc
+            if(mp < 10) mp="0" + mp
+
+            document.getElementById("ora").innerHTML=ora + ":" + perc + ":" + mp
+        }
+        setInterval(digitalisora, 100)
+        digitalisora()
+        
+        function valaszt(){
+            let valasztas = document.getElementById("videosok").value;
+            console.log(valasztas);
+
+            if (valasztas == "TheVR"){
+                document.getElementById("kep").innerHTML = '<img src="thevr.webp" width="400px" class="picture">';
+            } else if (valasztas == "Nessaj"){
+                document.getElementById("kep").innerHTML = '<img src="nessaj.webp" width="400px">';
+            } else if (valasztas == "Justvidman"){
+                document.getElementById("kep").innerHTML = '<img src="letöltés.jpg" width="400px">';
+            } else {
+                document.getElementById("kep").innerHTML = '';
+            }
+        }
+
+
+        let felhasznalok=[]
+        function bekuld(){
+
+            let neve = document.getElementById("nev").value;
+            let szdate = document.getElementById("szdate").value;
+            let datum = document.getElementById("idopontok").value;
+
+            
+            if (!neve || !szdate || !datum){
+                alert("Adj meg minden adatot!")
+                return
+            }
+
+            let most = new Date()
+            let szuletesiDatum = new Date(szdate)
+            let kor = most.getFullYear()-szuletesiDatum.getFullYear()
+
+            let ar = kor <= 25 ? 2000 : 4000
+            let felhasznalo={
+                neve:neve,
+                szdate:szdate,
+                datum:datum,
+                kor:kor,
+                ar:ar
+            }
+
+            felhasznalok.push(felhasznalo)
+
+            for (let i=0; i<felhasznalok.length; i++){
+                szoveg +=
+                felhasznalok[i].neve + ";" + "<br>"+
+                felhasznalok[i].szdate + ";" + "<br>"+
+                felhasznalok[i].datum + ";" + "<br>"+
+                felhasznalok[i].kor + ";" + "<br>"+
+                felhasznalok[i].ar + "<br>"
+            }
+
+            document.getElementById("szoveg").innerHTML=szoveg
+
+            // document.getElementById("szoveg").innerHTML = "Név: " + neve + "<br>" + " Születési dátum: " + szdate + "<br>" + "Kor: " + kor + "<br>" + " Dátum: " + datum + "<br>" + "Fizetendő: " + ar;
+        }
+
+    </script>
+
+
+</body>
+</html>
